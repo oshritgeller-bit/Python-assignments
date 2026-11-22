@@ -1,0 +1,6 @@
+# Everything for the app (desktop + web) and the Day 05 test suite.
+-r requirements.txt
+pytest>=8
+pytest-qt>=4.4
+playwright>=1.45   # then: python -m playwright install chromium
+matplotlib>=3.8    # charts in TEST_REPORT.md

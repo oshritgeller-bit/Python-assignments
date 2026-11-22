@@ -1,0 +1,16 @@
+# Raw microscope files are large (hundreds of MB) and stay local; GitHub refuses files > 100 MB.
+*.nd2
+*.czi
+*.lif
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Generated test output (the final report is committed explicitly)
+day05/stack_analysis_studio/tests/_output/
+
+.DS_Store

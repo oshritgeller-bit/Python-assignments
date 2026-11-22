@@ -8,5 +8,6 @@ My solutions to the assignments of the [WIS Python course](https://github.com/Co
 | [day02](day02/) | Opening issues, Hello World, and a Nokia jingle in Python |
 | [day03](day03/) | Stack Analysis Studio, an app for analysing 3D image stacks |
 | [day04](day04/) | Stack Analysis Studio as a web application (Flask) |
+| [day05](day05/) | Elaborate tests (reliability, accuracy, Big O) on my real biofilm, desktop + web |
 
 My website: https://oshritgeller-bit.github.io/
