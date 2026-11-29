@@ -1,0 +1,48 @@
+# Day 06 – Issues solution: tutorials for Stack Analysis Studio
+
+## The issue
+
+Stack Analysis Studio (built in [Day 03–05](../day05/)) works and is well tested, but a **first-time user** had no way to learn it: the READMEs explain how the code works, not how to *use* the app. This folder solves that with two tutorials:
+
+| | For | What it is |
+|:--|:--|:--|
+| 📖 **[USER_GUIDE.md](USER_GUIDE.md)** | Anyone using the app | A written, step-by-step guide: install, start, a first analysis on real data with expected results, every tab and setting explained, napari, saving, troubleshooting |
+| 🎬 **[VIDEO_SCRIPT.md](VIDEO_SCRIPT.md)** | Me, to record the video | A shot-by-shot script for a 4-minute "first analysis" video: what to click, how long to pause, what should appear, and the voiceover text to read afterwards |
+| 🎥 **Video** | Anyone using the app | *Link here after recording* |
+
+<p align="center"><img src="tutorial/img/05_overview.png" width="820" alt="Stack Analysis Studio after analysing the biofilm crop"></p>
+
+## How the tutorials are designed
+
+- **One shared example.** Both use the real biofilm crop that is already in the repository (`day05/stack_analysis_studio/tests/data/biofilm_crop.ome.tif`). Every user sees the same screens and can check their numbers against the guide (18 objects, mean thickness 4.03 µm, …). If they match, the installation works.
+- **The video is short, the guide is complete.** The video shows only the first analysis (steps 2–5 and 9 of the guide). Everything else, such as each setting, your own data and troubleshooting, is in the guide, and the video points to it.
+- **Every step has the same shape:** 🎯 Goal → 👉 Do → ✅ You should see → 🛟 If not.
+- **Desktop first.** The desktop app with napari is the core of the project, so the guide and the video use it. The web version has its own short section.
+
+## Screenshots are generated, not hand-made
+
+[tutorial/capture_screenshots.py](tutorial/capture_screenshots.py) opens the real desktop app, loads the crop, runs the analysis and clicks through every tab, saving a screenshot at each step into [tutorial/img/](tutorial/img/). When the app changes, run it again and the guide's pictures are up to date:
+
+```bash
+cd day05
+source .venv/bin/activate
+python ../day06/tutorial/capture_screenshots.py
+```
+
+It uses a temporary settings file, so your own app preferences are not changed.
+
+## Files
+
+```
+day06/
+├── README.md                     this page
+├── USER_GUIDE.md                 the written tutorial
+├── VIDEO_SCRIPT.md               recording + voiceover script
+└── tutorial/
+    ├── capture_screenshots.py    drives the app and saves the screenshots
+    └── img/                      13 screenshots used by the guide
+```
+
+## AI-assisted development
+
+Claude (Opus 5.5) in Visual Studio Code planned the two tutorials with me. I chose English, recording the video myself with a voiceover, and a full walkthrough of the desktop app. Claude read the app's code to get every button name right, ran the analysis on the crop to get the expected numbers, and wrote the guide, the video script and the screenshot script.
