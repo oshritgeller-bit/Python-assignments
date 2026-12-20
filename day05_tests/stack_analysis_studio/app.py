@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QApplication, QFileDialog, QMainWindow, QSplitter
 
 from analysis_service import (
     DEFAULT_SETTINGS,
+    FEATURE_HELP,
     REFERENCES,
     SAMPLE_LABELS,
     import_note,
@@ -121,6 +122,10 @@ class BridgeObject(QObject):
     def openReference(self, reference: str) -> str:
         return self.owner._json(self.owner.openReference(reference))
 
+    @Slot(str, result=str)
+    def openFeatureHelp(self, key: str) -> str:
+        return self.owner._json(self.owner.openFeatureHelp(key))
+
     @Slot(result=bool)
     def toggleMaximized(self) -> bool:
         return self.owner.window.toggleMaximized()
@@ -173,6 +178,7 @@ class AnalysisBridge:
             "substrateSides": list(SUBSTRATE_SIDES),
             "binChoices": list(BIN_CHOICES),
             "defaults": DEFAULT_SETTINGS,
+            "featureHelp": FEATURE_HELP,
         }
 
     # ------------------------------------------------------------------ stack
@@ -463,6 +469,16 @@ class AnalysisBridge:
             return {"ok": False, "error": "This reference is not available."}
         if not QDesktopServices.openUrl(QUrl(url)):
             return {"ok": False, "error": "The reference could not be opened in a browser."}
+        return {"ok": True}
+
+    def openFeatureHelp(self, key: str) -> dict[str, object]:
+        # Only the fixed scikit-image pages in FEATURE_HELP can be opened, so the
+        # page cannot ask the app to open an arbitrary address.
+        help_entry = FEATURE_HELP.get(key)
+        if help_entry is None:
+            return {"ok": False, "error": "This help page is not available."}
+        if not QDesktopServices.openUrl(QUrl(help_entry["url"])):
+            return {"ok": False, "error": "The help page could not be opened in a browser."}
         return {"ok": True}
 
     def setTheme(self, mode: str) -> dict[str, object]:

@@ -31,6 +31,35 @@ python ../day06_solving_open_issues/tutorial/capture_screenshots.py
 
 It uses a temporary settings file, so your own app preferences are not changed.
 
+## Help inside the app: hover callouts
+
+The guide helps before you start; the app should also help while you work. Every image-analysis setting now has an **ⓘ** after its name, in the desktop app and in the web app. Hovering over it shows a bubble with:
+
+- the **method's name**, linked to its scikit-image page (opens in your browser), and
+- **one sentence** on why the setting matters, e.g. *Thresholding: "Thresholding is used to create a binary image from a grayscale image."*
+
+| ⓘ next to… | Callout |
+|:--|:--|
+| Bin x/y on import | Binning (downscaling) |
+| Threshold method | Thresholding |
+| Manual threshold | Manual threshold |
+| Smoothing sigma | Gaussian smoothing |
+| Minimum volume | Removing small objects |
+| Minimum distance | Peak detection |
+| Watershed seeds | Watershed seeds (local maxima) |
+| Split touching objects | Watershed segmentation |
+
+The texts and links are written **once**, in `FEATURE_HELP` in [analysis_service.py](../day05_tests/stack_analysis_studio/analysis_service.py), and both interfaces build the bubbles from it. The bubble uses the system font and always stays on screen, also at larger font sizes. Clicking the ⓘ never changes the setting next to it.
+
+**Tested** ([test_feature_help.py](../day05_tests/stack_analysis_studio/tests/test_feature_help.py), plus one test each in `test_browser.py` and `test_desktop.py`):
+- every callout has a name, exactly one sentence, and a scikit-image link, and every link (and section) opens;
+- every analysis setting in **both** pages has its callout, and no callout text is unused;
+- in a real browser and in the real desktop window, hovering each ⓘ shows the right bubble on screen, and clicking a name opens its page.
+
+## Another issue found while preparing the class: larger font cut off labels
+
+Setting a bigger font for the projector cut off the sidebar labels and the dropdowns, because only the text grew, not the boxes around it. The font setting now zooms the whole page (desktop: Qt's page zoom; web: CSS zoom), and the web app's file rows wrap instead of squeezing their controls.
+
 ## Files
 
 ```

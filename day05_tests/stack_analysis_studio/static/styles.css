@@ -824,3 +824,50 @@ html, body {
   .viewer-stage { min-height: 0; }
   .viewer-toggles { grid-template-columns: 1fr 1fr; }
 }
+
+/* Hover callouts on the image-analysis settings (see attachFeatureHelp in app.js). */
+.label-text { display: inline; }
+.help { position: relative; display: inline-flex; margin-left: 3px; vertical-align: 1px; cursor: help; outline-offset: 1px; }
+.help-icon {
+  display: inline-grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border: 1px solid var(--subtle);
+  border-radius: 50%;
+  color: var(--subtle);
+  font: 700 10px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: color .12s ease, border-color .12s ease;
+}
+.help:hover .help-icon, .help:focus-within .help-icon { border-color: var(--accent); color: var(--accent); }
+.help-bubble {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: 300px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.45;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  cursor: auto;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .12s ease, visibility .12s;
+}
+/* An invisible margin around the bubble, so the mouse can travel from the (i) into it. */
+.help-bubble::before { position: absolute; inset: -10px; z-index: -1; content: ""; }
+.help:hover .help-bubble, .help:focus-within .help-bubble { visibility: visible; opacity: 1; }
+.help-title { display: block; margin-bottom: 3px; color: var(--accent); font-weight: 650; text-decoration: none; }
+.help-title::after { content: " ↗"; font-size: .8em; }
+.help-title:hover { text-decoration: underline; text-underline-offset: 2px; }
+.help-text { display: block; }

@@ -27,6 +27,7 @@ from flask import Flask, jsonify, render_template, request, send_file
 
 from analysis_service import (
     DEFAULT_SETTINGS,
+    FEATURE_HELP,
     REFERENCES,
     SAMPLE_LABELS,
     parse_analysis_settings,
@@ -192,6 +193,7 @@ def create_app() -> Flask:
                     "fileTypes": sorted(IMAGE_FILE_TYPES),
                     "defaults": DEFAULT_SETTINGS,
                     "references": REFERENCES,
+                    "featureHelp": FEATURE_HELP,
                 },
                 "stack": state.stack_payload(),
                 "analysis": state.last_analysis,

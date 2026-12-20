@@ -1551,7 +1551,77 @@ function bindEvents() {
   });
 }
 
+// Hover callouts: an (i) after each image-analysis setting. The bubble has the
+// algorithm's name (a link to its scikit-image page) and one sentence on why it
+// matters. Texts and links come from FEATURE_HELP in analysis_service.py.
+function attachFeatureHelp() {
+  const help = appSettings?.featureHelp || {};
+  document.querySelectorAll("[data-help]").forEach((label) => {
+    const info = help[label.dataset.help];
+    if (!info || label.querySelector(".help")) return;
+    let host = label.firstElementChild?.tagName === "SPAN" ? label.firstElementChild : null;
+    if (!host) {
+      // Wrap the bare label text so the icon sits on the same line as it.
+      const text = [...label.childNodes].find((child) => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
+      host = node("span", "label-text", text.textContent.trim());
+      label.replaceChild(host, text);
+    }
+    const trigger = node("span", "help");
+    trigger.tabIndex = 0;
+    trigger.setAttribute("aria-label", `About ${info.title}`);
+    const bubble = node("span", "help-bubble");
+    bubble.setAttribute("role", "tooltip");
+    const link = node("a", "help-title", info.title);
+    link.href = info.url;
+    link.dataset.helpLink = label.dataset.help;
+    bubble.append(link, node("span", "help-text", info.text));
+    trigger.append(node("span", "help-icon", "i"), bubble);
+    host.append(" ", trigger);
+  });
+}
+
+// The bubble is position: fixed, so no scrolling panel can cut it off; keep it on screen.
+function placeHelpBubble(trigger) {
+  const bubble = trigger.querySelector(".help-bubble");
+  if (!bubble) return;
+  const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  const box = trigger.getBoundingClientRect();
+  const viewWidth = window.innerWidth / zoom;
+  const viewHeight = window.innerHeight / zoom;
+  const left = box.left / zoom;
+  const top = box.top / zoom;
+  const bottom = box.bottom / zoom;
+  bubble.style.maxWidth = `${Math.min(300, viewWidth - 16)}px`;
+  const width = bubble.offsetWidth;
+  const height = bubble.offsetHeight;
+  bubble.style.left = `${Math.max(8, Math.min(left - 10, viewWidth - width - 8))}px`;
+  bubble.style.top = `${bottom + height + 12 > viewHeight ? Math.max(8, top - height - 4) : bottom + 4}px`;
+}
+
+["mouseover", "focusin"].forEach((type) => document.addEventListener(type, (event) => {
+  const trigger = event.target.closest?.(".help");
+  if (trigger && !trigger.contains(event.relatedTarget)) placeHelpBubble(trigger);
+}));
+
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest(".help");
+  if (!trigger) return;
+  event.preventDefault(); // the (i) sits inside a <label>: don't toggle or focus its control
+  const link = event.target.closest("a[data-help-link]");
+  if (link) openFeatureHelp(link.dataset.helpLink);
+});
+
+async function openFeatureHelp(key) {
+  try {
+    const result = await invoke("openFeatureHelp", key);
+    if (!result.ok) showToast(result.error, true);
+  } catch (error) {
+    showToast(error.message, true);
+  }
+}
+
 function populateChoices() {
+  attachFeatureHelp();
   byId("sampleSelect").replaceChildren(...appSettings.samples.map((sample) => {
     const option = node("option", "", sample.label);
     option.value = sample.key;

@@ -55,6 +55,53 @@ REFERENCES = {
     "marching-cubes": "https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.marching_cubes",
 }
 
+# Hover callouts for the image-analysis settings: one sentence on why each one
+# matters, and a scikit-image page about the algorithm behind it. Both interfaces
+# attach them to the element with the matching ``data-help`` attribute.
+_SKIMAGE_DOCS = "https://scikit-image.org/docs/0.25.x"
+FEATURE_HELP = {
+    "binning": {
+        "title": "Binning (downscaling)",
+        "text": "Binning averages neighbouring pixels into one, so a big stack is analysed much faster at the cost of fine detail.",
+        "url": f"{_SKIMAGE_DOCS}/auto_examples/transform/plot_rescale.html",
+    },
+    "threshold": {
+        "title": "Thresholding",
+        "text": "Thresholding is used to create a binary image from a grayscale image.",
+        "url": f"{_SKIMAGE_DOCS}/auto_examples/segmentation/plot_thresholding.html",
+    },
+    "manual-threshold": {
+        "title": "Manual threshold",
+        "text": "A manual threshold sets the intensity cut-off yourself, so different samples can be compared with exactly the same value.",
+        "url": f"{_SKIMAGE_DOCS}/auto_examples/applications/plot_thresholding_guide.html",
+    },
+    "smoothing": {
+        "title": "Gaussian smoothing",
+        "text": "Gaussian smoothing blurs the image slightly to suppress noise before thresholding, so one cell is not split into specks.",
+        "url": f"{_SKIMAGE_DOCS}/api/skimage.filters.html#skimage.filters.gaussian",
+    },
+    "min-volume": {
+        "title": "Removing small objects",
+        "text": "Objects smaller than this volume are removed as noise instead of being counted.",
+        "url": f"{_SKIMAGE_DOCS}/api/skimage.morphology.html#skimage.morphology.remove_small_objects",
+    },
+    "min-distance": {
+        "title": "Peak detection",
+        "text": "The minimum distance between local maxima sets how close two object centres may be before they count as one object.",
+        "url": f"{_SKIMAGE_DOCS}/auto_examples/segmentation/plot_peak_local_max.html",
+    },
+    "seeds": {
+        "title": "Watershed seeds (local maxima)",
+        "text": "Seeds are the local maxima from which the watershed grows each object; Fast finds them with a box-shaped filter, Exact with an ellipsoid.",
+        "url": f"{_SKIMAGE_DOCS}/api/skimage.feature.html#skimage.feature.peak_local_max",
+    },
+    "watershed": {
+        "title": "Watershed segmentation",
+        "text": "Watershed separates touching objects by flooding the image from the seeds, so each colony gets its own label.",
+        "url": f"{_SKIMAGE_DOCS}/auto_examples/segmentation/plot_watershed.html",
+    },
+}
+
 
 # --------------------------------------------------------------------- input
 

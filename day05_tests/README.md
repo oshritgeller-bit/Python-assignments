@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/tests-39%20passed-7c3aed?style=for-the-badge" alt="39 tests passed">
+  <img src="https://img.shields.io/badge/tests-47%20passed-7c3aed?style=for-the-badge" alt="47 tests passed">
   <img src="https://img.shields.io/badge/real%20data-P.%20aeruginosa%20biofilm-8b5cf6?style=for-the-badge" alt="Real data: P. aeruginosa biofilm">
   <img src="https://img.shields.io/badge/full%20ND2-23%C3%97%20faster-a78bfa?style=for-the-badge" alt="Full ND2 23x faster">
   <img src="https://img.shields.io/badge/desktop%20%2B%20web-tested-c4b5fd?style=for-the-badge" alt="Desktop and web tested">
@@ -47,7 +47,7 @@ The full ND2 is too large for GitHub, so it stays on my computer (`.gitignore`).
 | 🧫 **Biofilm tab (COMSTAT-style)** | Biovolume, biomass per area, mean / max thickness, roughness Ra\*, coverage, surface-to-volume, and a coverage-per-slice chart. It warns when biomass reaches the edge of the stack (thickness is then a lower bound) |
 | ⚡ **23× faster on big stacks** | A new way to find the watershed seeds (explained below). The whole 2048² ND2 now takes **67 s** instead of **26 minutes** |
 | 🧬 **cells3d works again** | My Python has no `lzma`, so the sample couldn't download. Now it downloads directly and checks the file's checksum |
-| 🧪 **Test suite + report** | `tests/` (40 tests) and `run_validation.py`, which writes [TEST_REPORT.md](TEST_REPORT.md) with charts |
+| 🧪 **Test suite + report** | `tests/` (47 tests, incl. the Day 06 hover-callout tests) and `run_validation.py`, which writes [TEST_REPORT.md](TEST_REPORT.md) with charts |
 
 ---
 

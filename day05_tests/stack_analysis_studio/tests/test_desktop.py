@@ -146,3 +146,104 @@ def test_desktop_training_samples(record, desktop, key):
         metrics={"seconds": seconds, "summary": s}, category="Interface", interface="desktop (PySide6 + napari)",
         dataset=f"Training data: {key}",
     )
+
+
+def test_desktop_hover_callouts(record, desktop, monkeypatch):
+    import app as studio
+    from analysis_service import FEATURE_HELP
+
+    driver, window, _ = desktop
+    from PySide6.QtCore import QEvent, QPointF, Qt
+    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtWidgets import QApplication
+
+    def mouse_move(widget, x, y):
+        # A real mouse-move event to the widget that draws the page (QTest.mouseMove
+        # does not reach Qt WebEngine's hover handling).
+        pos = QPointF(x, y)
+        for _ in range(2):
+            QApplication.sendEvent(widget, QMouseEvent(
+                QEvent.Type.MouseMove, pos, widget.mapToGlobal(pos),
+                Qt.MouseButton.NoButton, Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier))
+            driver.app.processEvents()
+
+    # Earlier tests leave the results page open; the settings are on the input page (← Settings).
+    driver.js("setView('input');")
+    driver.wait("!document.getElementById('analysisForm').closest('[hidden]')", timeout=10)
+    keys = driver.js("return [...document.querySelectorAll('[data-help]')].map(l => l.dataset.help);")
+    zoom = window.web_view.zoomFactor()
+    callouts = []
+    for key in keys:
+        selector = f'[data-help="{key}"]'
+        driver.js(f"document.querySelector('{selector}').scrollIntoView({{block: 'center', behavior: 'instant'}});")
+        before = driver.js(f"""
+          const trigger = document.querySelector('{selector} .help');
+          if (!trigger) return null;
+          const box = trigger.querySelector('.help-icon').getBoundingClientRect();
+          return {{x: box.left + box.width / 2, y: box.top + box.height / 2,
+                   hidden: getComputedStyle(trigger.querySelector('.help-bubble')).visibility}};
+        """)
+        if before is None:
+            callouts.append({"key": key, "missing": True})
+            continue
+        # A real mouse move onto the (i), as a user does.
+        target = window.web_view.focusProxy() or window.web_view
+        # After scrolling, the page needs a moment before it hit-tests at the new place,
+        # so repeat the move until the bubble shows (or give up after 5 s).
+        visible = f"getComputedStyle(document.querySelector('{selector} .help-bubble')).visibility === 'visible'"
+        end = time.time() + 5
+        while True:
+            mouse_move(target, before["x"] * zoom, before["y"] * zoom)
+            time.sleep(0.05)
+            if driver.js(f"return {visible};"):
+                break
+            assert time.time() < end, f"the {key} bubble did not appear on hover"
+        c = driver.js(f"""
+          const trigger = document.querySelector('{selector} .help');
+          const bubble = trigger.querySelector('.help-bubble');
+          const box = bubble.getBoundingClientRect();
+          return {{font: getComputedStyle(bubble).fontFamily,
+                   title: trigger.querySelector('a.help-title').textContent,
+                   url: trigger.querySelector('a.help-title').getAttribute('href'),
+                   text: trigger.querySelector('.help-text').textContent,
+                   onScreen: box.left >= 0 && box.top >= 0 && box.right <= innerWidth && box.bottom <= innerHeight}};
+        """)
+        c.update(key=key, hidden=before["hidden"], shown="visible")
+        callouts.append(c)
+        mouse_move(target, 5, 5)  # move away, and wait until the bubble has faded out
+        driver.wait(f"!({visible})", timeout=5)
+    assert len(callouts) == len(FEATURE_HELP)
+    for c in callouts:
+        assert not c.get("missing"), f"{c['key']} has no callout"
+        info = FEATURE_HELP[c["key"]]
+        assert (c["title"], c["url"], c["text"]) == (info["title"], info["url"], info["text"])
+        assert c["hidden"] == "hidden" and c["shown"] == "visible", c
+        assert c["font"].startswith("system-ui"), c["font"]
+        assert c["onScreen"], f"{c['key']} bubble is off screen"
+
+    # Clicking a name opens that scikit-image page in the computer's browser (captured here).
+    opened = []
+
+    class FakeDesktopServices:
+        @staticmethod
+        def openUrl(url):
+            opened.append(url.toString())
+            return True
+
+    monkeypatch.setattr(studio, "QDesktopServices", FakeDesktopServices)
+    driver.js("document.querySelector('[data-help=\"threshold\"] a.help-title').click();")
+    end = time.time() + 10
+    while not opened and time.time() < end:
+        driver.app.processEvents()
+        time.sleep(0.02)
+    assert opened == [FEATURE_HELP["threshold"]["url"]]
+    assert window.bridge.openFeatureHelp("not-a-feature")["ok"] is False, "only the fixed help pages may open"
+    assert driver.js("return window.__errors;") == []
+    record(
+        "Desktop: hover callouts on every analysis setting",
+        what="In the desktop window, move the mouse onto each setting's (i); check that the bubble appears on screen with the right name, link, sentence and font; click a name.",
+        why="The desktop app is the core of the project; its first-time users need the same explanations as on the web.",
+        result=(f"All {len(callouts)} bubbles appear with the right text and scikit-image link in the system font; "
+                "clicking 'Thresholding' opens the scikit-image page in the browser; unknown pages are refused; no JavaScript errors."),
+        metrics={"callouts": len(callouts)}, category="Interface", interface="desktop (PySide6 + napari)",
+    )

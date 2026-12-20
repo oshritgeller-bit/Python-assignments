@@ -138,3 +138,60 @@ def test_browser_shows_errors_instead_of_failing(record, page, tmp_path):
         result=f"Status line shows: “{status.strip()}” — no server paths, no JavaScript errors.",
         category="Reliability", interface="web (real browser)", dataset="Damaged files",
     )
+
+
+def test_browser_hover_callouts(record, page):
+    from analysis_service import FEATURE_HELP
+
+    labels = page.locator("[data-help]")
+    assert labels.count() == len(FEATURE_HELP)
+    viewport = page.viewport_size
+    shown = []
+    for i in range(labels.count()):
+        label = labels.nth(i)
+        key = label.get_attribute("data-help")
+        info = FEATURE_HELP[key]
+        bubble = label.locator(".help-bubble")
+        expect(bubble).to_be_hidden()
+        label.locator(".help-icon").hover()
+        expect(bubble).to_be_visible()
+        title = bubble.locator("a.help-title")
+        assert title.text_content() == info["title"]
+        assert title.get_attribute("href") == info["url"]
+        assert bubble.locator(".help-text").text_content() == info["text"]
+        box = bubble.bounding_box()
+        assert 0 <= box["x"] and box["x"] + box["width"] <= viewport["width"], f"{key} bubble off screen"
+        assert 0 <= box["y"] and box["y"] + box["height"] <= viewport["height"], f"{key} bubble off screen"
+        font = bubble.evaluate("b => getComputedStyle(b).fontFamily")
+        assert font.startswith("system-ui"), font
+        shown.append(info["title"])
+
+    # The mouse can move from the (i) into the bubble and click the name: it opens the scikit-image page.
+    threshold = page.locator('[data-help="threshold"]')
+    threshold.locator(".help-icon").hover()
+    with page.context.expect_page() as opened:
+        threshold.locator("a.help-title").click()
+    assert opened.value.url == FEATURE_HELP["threshold"]["url"]
+    opened.value.close()
+
+    # Clicking the (i) explains, but must not change the setting it sits in.
+    page.locator('[data-help="watershed"] .help-icon').click()
+    assert page.is_checked("#splitToggle")
+
+    # With a bigger font (the whole page is zoomed) the bubble still appears next to its (i).
+    page.evaluate("appSettings.fontSize = 18; applyTheme(appSettings.themeMode);")
+    page.mouse.move(0, 0)
+    sigma = page.locator('[data-help="smoothing"]')
+    sigma.locator(".help-icon").hover()
+    icon, bubble = sigma.locator(".help-icon").bounding_box(), sigma.locator(".help-bubble").bounding_box()
+    assert abs(bubble["y"] - (icon["y"] + icon["height"])) < 30 or abs(bubble["y"] + bubble["height"] - icon["y"]) < 30
+    assert page.errors == []
+    record(
+        "Web: hover callouts on every analysis setting",
+        what="Hover the (i) of each setting in a real browser; check the bubble's name, link, sentence, font and position; click a name; click an (i) inside a switch; repeat a hover at font size 18.",
+        why="The callouts are for first-time users: they must appear, stay on screen, link to the method and never change a setting by accident.",
+        result=(f"All {len(shown)} bubbles appeared on screen in the system font with the right text and link "
+                f"({', '.join(shown)}); 'Thresholding' opened the scikit-image page; the switch was not toggled; "
+                "at font size 18 the bubble stays next to its (i); no JavaScript errors."),
+        metrics={"callouts": len(shown)}, category="Interface", interface="web (real Chromium)",
+    )

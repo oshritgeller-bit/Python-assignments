@@ -181,6 +181,8 @@ These are correct, so **do not change anything** and do not click Apply.
 
 <p align="center"><img src="tutorial/img/04_settings.png" width="820" alt="The Analysis settings card with the default values and the Analyse stack button"></p>
 
+💡 **Not sure what a setting does?** Move the mouse over the small **ⓘ** next to its name. A bubble explains in one sentence why it matters; click the **blue name** in the bubble to open the scikit-image page about that method in your browser. Clicking the ⓘ never changes the setting.
+
 (Each setting is explained in [section 8](#8-changing-the-analysis-settings).)
 
 ### Step 4.4 – Analyse
@@ -350,6 +352,23 @@ napari is the image viewer on the right. The essentials:
 
 After an analysis, click **← Settings** (or ⌂ in the sidebar), change a value, and click **Analyse stack →** again.
 
+🛈 **Help inside the app:** every image-analysis setting has an **ⓘ** after its name. Hover over it for a one-sentence explanation; the blue name in the bubble links to the method on scikit-image (the image-analysis library the app uses):
+
+| ⓘ next to… | Bubble name (link) |
+|:--|:--|
+| Bin x/y on import | [Binning (downscaling)](https://scikit-image.org/docs/0.25.x/auto_examples/transform/plot_rescale.html) |
+| Threshold method | [Thresholding](https://scikit-image.org/docs/0.25.x/auto_examples/segmentation/plot_thresholding.html) |
+| Manual threshold | [Manual threshold](https://scikit-image.org/docs/0.25.x/auto_examples/applications/plot_thresholding_guide.html) |
+| Smoothing sigma | [Gaussian smoothing](https://scikit-image.org/docs/0.25.x/api/skimage.filters.html#skimage.filters.gaussian) |
+| Minimum volume | [Removing small objects](https://scikit-image.org/docs/0.25.x/api/skimage.morphology.html#skimage.morphology.remove_small_objects) |
+| Minimum distance | [Peak detection](https://scikit-image.org/docs/0.25.x/auto_examples/segmentation/plot_peak_local_max.html) |
+| Watershed seeds | [Watershed seeds (local maxima)](https://scikit-image.org/docs/0.25.x/api/skimage.feature.html#skimage.feature.peak_local_max) |
+| Split touching objects | [Watershed segmentation](https://scikit-image.org/docs/0.25.x/auto_examples/segmentation/plot_watershed.html) |
+
+*Channel* and *Substrate side* have no ⓘ: they are choices about your data, not image-analysis methods.
+
+The table below goes into more detail:
+
 | Setting | What it does | Change it when… |
 |:--|:--|:--|
 | **Channel** | Which channel is measured | The stack has more than one channel |
@@ -402,10 +421,12 @@ The same analysis also runs in a browser, for example on a computer without napa
 cd Python-assignments/day05_tests
 source .venv/bin/activate
 cd stack_analysis_studio
-python web_app.py
+python web_app.py --port 5001
 ```
 
-Open **http://127.0.0.1:5000** in your browser. Everything works as above, with these differences:
+Wait until the Terminal shows `Running on http://127.0.0.1:5001`. That Terminal tab is now busy running the server: leave it open. Then type **127.0.0.1:5001** in your browser's address bar (not in the Terminal). The number after `--port` and the number after the colon in the browser must be the same. (Without `--port`, the server uses 5000, which macOS AirPlay sometimes occupies.)
+
+Everything works as above, including the ⓘ bubbles (their links open in a new browser tab), with these differences:
 
 | Desktop | Web |
 |:--|:--|
@@ -431,7 +452,9 @@ The results are **identical**: both versions use the same analysis code (this is
 | A big file fails with a memory error | Use **4×4** binning |
 | **cells3d** does not load | It is downloaded on first use: check your internet connection, or use *Synthetic blobs · offline* |
 | "may be truncated" next to thickness | Biomass touches the top or bottom slice. Image a taller z-range next time |
-| The web version says "Address already in use" | Another server runs on port 5000. Stop it, or run `python web_app.py --port 5001` |
+| The web version says "Address already in use" | Another program uses that port. Pick another number, e.g. `python web_app.py --port 5002`, and open `127.0.0.1:5002` |
+| Browser: "This site can't be reached" | The server isn't running, or the port numbers differ. Check the Terminal shows `Running on http://127.0.0.1:5001` and the browser address is `127.0.0.1:5001` |
+| Terminal: `unrecognized arguments: http://...` | The web address was typed in the Terminal. Type only `python web_app.py --port 5001` there; the address goes in the browser |
 | My numbers differ from section 4.5 | Check the settings are the defaults (step 4.3) and the bin is 1× |
 
 ---

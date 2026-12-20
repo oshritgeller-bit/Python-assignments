@@ -104,7 +104,7 @@
             <div class="sample-row file-row">
               <label class="sr-only" for="fileInput">Microscope file</label>
               <input id="fileInput" class="text-input" type="file" accept=".nd2,.tif,.tiff">
-              <label class="field-label inline-field" for="binSelect">Bin x/y
+              <label class="field-label inline-field" for="binSelect" data-help="binning">Bin x/y
                 <select id="binSelect" class="text-input">
                   <option value="1">1× (full)</option>
                   <option value="2">2×2</option>
@@ -153,26 +153,26 @@
               <label class="field-label" for="channelSelect">Channel
                 <select id="channelSelect" class="text-input" disabled></select>
               </label>
-              <label class="field-label" for="methodSelect">Threshold method
+              <label class="field-label" for="methodSelect" data-help="threshold">Threshold method
                 <select id="methodSelect" class="text-input">
                   <option value="otsu">Otsu</option>
                   <option value="li">Li</option>
                   <option value="manual">Manual</option>
                 </select>
               </label>
-              <label class="field-label" for="manualThreshold">Manual threshold
+              <label class="field-label" for="manualThreshold" data-help="manual-threshold">Manual threshold
                 <input id="manualThreshold" class="text-input" type="number" step="any" disabled placeholder="Intensity">
               </label>
-              <label class="field-label" for="sigmaInput"><span>Smoothing sigma <span class="optional unit-label"></span></span>
+              <label class="field-label" for="sigmaInput" data-help="smoothing"><span>Smoothing sigma <span class="optional unit-label"></span></span>
                 <input id="sigmaInput" class="text-input" type="number" step="any" min="0" value="0.5">
               </label>
-              <label class="field-label" for="minVolumeInput"><span>Minimum volume <span class="optional unit-label" data-power="3"></span></span>
+              <label class="field-label" for="minVolumeInput" data-help="min-volume"><span>Minimum volume <span class="optional unit-label" data-power="3"></span></span>
                 <input id="minVolumeInput" class="text-input" type="number" step="any" min="0" value="5">
               </label>
-              <label class="field-label" for="minDistanceInput"><span>Minimum distance <span class="optional unit-label"></span></span>
+              <label class="field-label" for="minDistanceInput" data-help="min-distance"><span>Minimum distance <span class="optional unit-label"></span></span>
                 <input id="minDistanceInput" class="text-input" type="number" step="any" min="0" value="2">
               </label>
-              <label class="field-label" for="peakSearchSelect">Watershed seeds
+              <label class="field-label" for="peakSearchSelect" data-help="seeds">Watershed seeds
                 <select id="peakSearchSelect" class="text-input">
                   <option value="fast">Fast (box filter, O(N))</option>
                   <option value="exact">Exact (ellipsoid, Day 04)</option>
@@ -185,7 +185,7 @@
                   <option value="last">Last slice</option>
                 </select>
               </label>
-              <label class="toggle-row split-toggle" for="splitToggle">
+              <label class="toggle-row split-toggle" for="splitToggle" data-help="watershed">
                 <span>Split touching objects (watershed)</span>
                 <input id="splitToggle" type="checkbox" checked>
               </label>
