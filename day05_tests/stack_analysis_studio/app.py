@@ -41,6 +41,7 @@ from stack_analysis import (
 )
 
 BIN_CHOICES = (1, 2, 4)
+DEFAULT_FONT_SIZE = 12
 
 
 APP_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -451,6 +452,7 @@ class AnalysisBridge:
             if key != "overview" and key in categories:
                 self.settings.setValue(f"categories/{key}", bool(categories[key]))
         self.window.applyWindowMode(full_screen, start_maximized)
+        self.window.applyFontSize(font_size)
         return {"ok": True, "settings": self.initial_state()}
 
     def openReference(self, reference: str) -> dict[str, object]:
@@ -479,9 +481,9 @@ class AnalysisBridge:
 
     def _font_size(self) -> int:
         try:
-            size = int(self.settings.value("font_size", "12"))
+            size = int(self.settings.value("font_size", str(DEFAULT_FONT_SIZE)))
         except (TypeError, ValueError):
-            return 12
+            return DEFAULT_FONT_SIZE
         return min(24, max(8, size))
 
     def _effective_theme(self) -> str:
@@ -551,6 +553,7 @@ class StackAnalyzerWindow(QMainWindow):
         page.setWebChannel(self.web_channel)
         page_path = (APP_ROOT / "web" / "index.html").resolve()
         self.web_view.load(QUrl.fromLocalFile(str(page_path)))
+        self.applyFontSize(self.bridge._font_size())
 
         shortcut = QShortcut(QKeySequence("F11"), self)
         shortcut.activated.connect(self.toggleFullScreen)
@@ -576,6 +579,12 @@ class StackAnalyzerWindow(QMainWindow):
         else:
             self.showFullScreen()
         return self.isFullScreen()
+
+    def applyFontSize(self, font_size: int) -> None:
+        # Zoom the whole page (text, boxes and sidebar together) instead of only the
+        # root font size: fixed-width elements then grow with their text and nothing
+        # is cut off. 12 pt is the default size, so it means 100 %.
+        self.web_view.setZoomFactor(font_size / DEFAULT_FONT_SIZE)
 
     def applyWindowMode(self, full_screen: bool, start_maximized: bool) -> None:
         if full_screen:

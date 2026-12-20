@@ -155,7 +155,9 @@ function applyTheme(mode) {
   byId("themeSelect").value = mode;
   document.documentElement.dataset.theme = effectiveTheme(mode);
   if (appSettings) {
-    document.documentElement.style.fontSize = `${(appSettings.fontSize * 4) / 3}px`;
+    // Zoom the whole page (text, boxes and sidebar together) so fixed-width
+    // elements grow with their text and nothing is cut off. 12 pt means 100 %.
+    document.documentElement.style.zoom = String(appSettings.fontSize / 12);
   }
 }
 

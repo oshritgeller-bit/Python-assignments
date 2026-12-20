@@ -690,7 +690,9 @@ html, body {
 /* ---- Stack Analysis Studio components ---- */
 .slice-indicator { flex: none; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); background: var(--surface-raised); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .input-card + .input-card { margin-top: 10px; }
-.sample-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+.sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* Wrap to a new line instead of squeezing the dropdown / file picker until its text is cut off. */
+.sample-row > .text-input { flex: 1 1 13em; min-width: 0; }
 .file-row { margin-top: 8px; }
 .inline-field { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .warning-note { border-left: 3px solid #ffc36f; padding: 8px 12px; }
@@ -748,7 +750,7 @@ html, body {
 }
 
 @media (max-width: 560px) {
-  .sample-row { grid-template-columns: 1fr; }
+  .sample-row { flex-direction: column; align-items: stretch; }
   .calibration-grid, .analysis-grid { grid-template-columns: 1fr; }
   .analysis-grid .split-toggle { grid-column: auto; }
   .slice-indicator { display: none; }

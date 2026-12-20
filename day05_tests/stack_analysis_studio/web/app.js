@@ -72,9 +72,7 @@ function showToast(message, isError = false) {
 function applyTheme(mode, effectiveTheme) {
   byId("themeSelect").value = mode;
   document.documentElement.dataset.theme = effectiveTheme;
-  if (appSettings) {
-    document.documentElement.style.fontSize = `${(appSettings.fontSize * 4) / 3}px`;
-  }
+  // Font size is applied by the desktop shell as a whole-page zoom (see app.py).
 }
 
 function setBusy(button, busy, text) {
