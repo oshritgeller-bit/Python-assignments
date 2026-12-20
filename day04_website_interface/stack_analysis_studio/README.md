@@ -2,7 +2,7 @@
 
 ## Overview
 
-This folder starts as a copy of [Day 03](../../day03/stack_analysis_studio/), the desktop app for analysing 3D image stacks (z-stacks). Day 04 adds a **web application** built with Flask. It uses the same "business logic" and offers it through a browser.
+This folder starts as a copy of [Day 03](../../day03_initial_design/stack_analysis_studio/), the desktop app for analysing 3D image stacks (z-stacks). Day 04 adds a **web application** built with Flask. It uses the same "business logic" and offers it through a browser.
 
 There are two ways to use the same analysis:
 
@@ -13,7 +13,7 @@ There are two ways to use the same analysis:
 | UI ⇄ Python | Qt WebChannel (`@Slot` methods) | HTTP + JSON (`fetch` → Flask routes) |
 | Where the analysis runs | In the app's process | On the server |
 
-The analyses are the same in both: calibration and scale bar, z-axis profiles, and 3D segmentation with object statistics. For details, see the [Day 03 README](../../day03/stack_analysis_studio/README.md).
+The analyses are the same in both: calibration and scale bar, z-axis profiles, and 3D segmentation with object statistics. For details, see the [Day 03 README](../../day03_initial_design/stack_analysis_studio/README.md).
 
 ## Architecture
 

@@ -2,7 +2,7 @@
 
 ## The issue
 
-Stack Analysis Studio (built in [Day 03–05](../day05/)) works and is well tested, but a **first-time user** had no way to learn it: the READMEs explain how the code works, not how to *use* the app. This folder solves that with two tutorials:
+Stack Analysis Studio (built in [Day 03–05](../day05_tests/)) works and is well tested, but a **first-time user** had no way to learn it: the READMEs explain how the code works, not how to *use* the app. This folder solves that with two tutorials:
 
 | | For | What it is |
 |:--|:--|:--|
@@ -14,7 +14,7 @@ Stack Analysis Studio (built in [Day 03–05](../day05/)) works and is well test
 
 ## How the tutorials are designed
 
-- **One shared example.** Both use the real biofilm crop that is already in the repository (`day05/stack_analysis_studio/tests/data/biofilm_crop.ome.tif`). Every user sees the same screens and can check their numbers against the guide (18 objects, mean thickness 4.03 µm, …). If they match, the installation works.
+- **One shared example.** Both use the real biofilm crop that is already in the repository (`day05_tests/stack_analysis_studio/tests/data/biofilm_crop.ome.tif`). Every user sees the same screens and can check their numbers against the guide (18 objects, mean thickness 4.03 µm, …). If they match, the installation works.
 - **The video is short, the guide is complete.** The video shows only the first analysis (steps 2–5 and 9 of the guide). Everything else, such as each setting, your own data and troubleshooting, is in the guide, and the video points to it.
 - **Every step has the same shape:** 🎯 Goal → 👉 Do → ✅ You should see → 🛟 If not.
 - **Desktop first.** The desktop app with napari is the core of the project, so the guide and the video use it. The web version has its own short section.
@@ -24,9 +24,9 @@ Stack Analysis Studio (built in [Day 03–05](../day05/)) works and is well test
 [tutorial/capture_screenshots.py](tutorial/capture_screenshots.py) opens the real desktop app, loads the crop, runs the analysis and clicks through every tab, saving a screenshot at each step into [tutorial/img/](tutorial/img/). When the app changes, run it again and the guide's pictures are up to date:
 
 ```bash
-cd day05
+cd day05_tests
 source .venv/bin/activate
-python ../day06/tutorial/capture_screenshots.py
+python ../day06_solving_open_issues/tutorial/capture_screenshots.py
 ```
 
 It uses a temporary settings file, so your own app preferences are not changed.
@@ -34,7 +34,7 @@ It uses a temporary settings file, so your own app preferences are not changed.
 ## Files
 
 ```
-day06/
+day06_solving_open_issues/
 ├── README.md                     this page
 ├── USER_GUIDE.md                 the written tutorial
 ├── VIDEO_SCRIPT.md               recording + voiceover script

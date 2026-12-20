@@ -22,7 +22,7 @@
 - [ ] **Don't open Finder in your home folder** and don't run `ls ~`. It shows unrelated lab files (qPCR exports, structure files).
 - [ ] `git log` shows your e-mail address. On screen, only use **`git log --oneline`**.
 - [ ] In VS Code, close every tab you don't need. Keep these open, in this order:
-  1. `day05/README.md` (Markdown preview: right-click the tab → *Open Preview*)
+  1. `day05_tests/README.md` (Markdown preview: right-click the tab → *Open Preview*)
   2. `stack_analysis.py`
   3. `analysis_service.py`
   4. `web_app.py`
@@ -33,13 +33,13 @@
 **Prepare the demo** (so nothing is slow or surprising live)
 - [ ] Terminal 1 (start the web app):
   ```bash
-  cd "day05/stack_analysis_studio" && source ../.venv/bin/activate
+  cd "day05_tests/stack_analysis_studio" && source ../.venv/bin/activate
   python web_app.py
   ```
 - [ ] Open http://127.0.0.1:5000 in the browser.
-- [ ] Terminal 2: `cd day05/stack_analysis_studio && source ../.venv/bin/activate`, ready to run a test.
-- [ ] Browser tab 2: your GitHub repo → `day05` folder (after `git push`).
-- [ ] Browser tab 3: `day05/test_report.html` (double-click it in Finder **inside the day05 folder**, or drag it into the browser).
+- [ ] Terminal 2: `cd day05_tests/stack_analysis_studio && source ../.venv/bin/activate`, ready to run a test.
+- [ ] Browser tab 2: your GitHub repo → `day05_tests` folder (after `git push`).
+- [ ] Browser tab 3: `day05_tests/test_report.html` (double-click it in Finder **inside the day05_tests folder**, or drag it into the browser).
 - [ ] Do one practice run of the demo below (Part 2). The second time is faster because everything is cached.
 
 > 💡 **Don't run the whole test suite live**: it takes ~4 minutes. Run one small test (Part 5) and show the report for the rest.
@@ -48,7 +48,7 @@
 
 ## 1. What it is and my data (≈1 min)
 
-**Show:** `day05/README.md` preview: the banner and the "My data" table.
+**Show:** `day05_tests/README.md` preview: the banner and the "My data" table.
 
 **Say:**
 > "On Day 03 I built a desktop app that analyses 3D microscopy stacks, and on Day 04 I gave it a web interface.
@@ -63,7 +63,7 @@
 
 **Show:** the browser at http://127.0.0.1:5000
 
-1. Under **Load a stack**, click **Choose file** → pick `day05/stack_analysis_studio/tests/data/biofilm_crop.ome.tif`
+1. Under **Load a stack**, click **Choose file** → pick `day05_tests/stack_analysis_studio/tests/data/biofilm_crop.ome.tif`
    (or the original `.nd2` with **Bin x/y = 4×4**, which takes ~4 s) → **Open file**.
 2. Point at the **calibration**: *"0.5 µm in z, 0.108 µm in x/y: read from the microscope file, not typed in."*
 3. Move the slice **slider**: the green is the lasI-GFP signal.
@@ -99,7 +99,7 @@ git log --oneline -4
 > "One commit per day. The 433 MB file is in `.gitignore`, because GitHub refuses files over 100 MB.
 > The repository only has an 11 MB crop, and a test proves the crop is pixel-identical to the original."
 
-Then switch to the GitHub tab and show the `day05` folder.
+Then switch to the GitHub tab and show the `day05_tests` folder.
 
 ---
 

@@ -125,6 +125,6 @@ python run_app.py
 
 - 🔍 Full technical details (API, every file, all decisions): [stack_analysis_studio/README.md](stack_analysis_studio/README.md)
 - 📄 Plain-text summary: [SUMMARY.txt](SUMMARY.txt)
-- 🧬 The original Day 03 app: [../day03](../day03/)
+- 🧬 The original Day 03 app: [../day03_initial_design](../day03_initial_design/)
 
 <p align="center"><sub>💜 Built with Claude (Opus 5.5) in VS Code. I made the design decisions, and Claude wrote and tested the code.</sub></p>

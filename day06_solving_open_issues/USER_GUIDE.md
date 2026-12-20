@@ -53,7 +53,7 @@ biofilm structure (biovolume, thickness, roughness, coverage, as in COMSTAT).
    ```
 3. Go into the Day 05 folder and make a private Python environment for the app (it keeps the app's libraries separate from the rest of your computer):
    ```bash
-   cd Python-assignments/day05
+   cd Python-assignments/day05_tests
    python3 -m venv .venv
    source .venv/bin/activate          # Windows: .venv\Scripts\activate
    pip install -r stack_analysis_studio/requirements.txt
@@ -73,7 +73,7 @@ biofilm structure (biovolume, thickness, roughness, coverage, as in COMSTAT).
 👉 **Do:** every time you want to use the app, open the Terminal and type:
 
 ```bash
-cd Python-assignments/day05
+cd Python-assignments/day05_tests
 source .venv/bin/activate
 cd stack_analysis_studio
 python run_app.py
@@ -122,7 +122,7 @@ At the top right of the control panel, a small badge always shows the **current 
 For your first try, use the **real biofilm crop that comes with the project**. It is small (27 slices of 512 × 512 pixels), it opens in a second, and you can compare your numbers with the ones in this guide.
 
 > 🦠 **The practice data:** *Pseudomonas aeruginosa* PAO1 biofilm, 24 h, GFP from the lasI promoter. A 55 × 55 µm window cut from the original confocal `.nd2` file.
-> File: `day05/stack_analysis_studio/tests/data/biofilm_crop.ome.tif`
+> File: `day05_tests/stack_analysis_studio/tests/data/biofilm_crop.ome.tif`
 
 ### Step 4.1 – Open the file
 
@@ -131,7 +131,7 @@ For your first try, use the **real biofilm crop that comes with the project**. I
 👉 **Do:**
 1. In the **Load a stack** card, leave **Bin x/y on import** at **1× (full)**.
 2. Click **Open .nd2 / OME-TIFF…**.
-3. In the file window, go to `Python-assignments/day05/stack_analysis_studio/tests/data/` and choose **biofilm_crop.ome.tif**. Click **Open**.
+3. In the file window, go to `Python-assignments/day05_tests/stack_analysis_studio/tests/data/` and choose **biofilm_crop.ome.tif**. Click **Open**.
    *Tip:* in the macOS file window, press **⌘ Shift G** and paste the folder path to jump straight there.
 
 ✅ **You should see:**
@@ -399,7 +399,7 @@ A small message at the bottom confirms where the file was saved.
 The same analysis also runs in a browser, for example on a computer without napari:
 
 ```bash
-cd Python-assignments/day05
+cd Python-assignments/day05_tests
 source .venv/bin/activate
 cd stack_analysis_studio
 python web_app.py

@@ -161,7 +161,7 @@ The trade-off: with **30 % overlapping** objects, the fast method merges a few m
 ## 🚀 Run it
 
 ```bash
-cd day05
+cd day05_tests
 python -m venv .venv && source .venv/bin/activate
 pip install -r stack_analysis_studio/requirements-test.txt
 python -m playwright install chromium          # only for the browser tests
@@ -230,6 +230,6 @@ Measured from the Claude Code session log on 22 Nov 2026. **Time** = how long Cl
 
 - 📊 Every test with its numbers: [TEST_REPORT.md](TEST_REPORT.md)
 - 🧪 The tests: [stack_analysis_studio/tests/](stack_analysis_studio/tests/)
-- 🌐 Day 04 (web app): [../day04](../day04/) · 🧬 Day 03 (desktop app): [../day03](../day03/)
+- 🌐 Day 04 (web app): [../day04_website_interface](../day04_website_interface/) · 🧬 Day 03 (desktop app): [../day03_initial_design](../day03_initial_design/)
 
 <p align="center"><sub>💜 Built with Claude (Opus 5.5) in VS Code. I made the scientific and design decisions; Claude wrote and tested the code.</sub></p>

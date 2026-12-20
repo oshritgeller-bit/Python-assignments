@@ -15,7 +15,7 @@ Take a previous project, copy it to day04, write a web
 application that uses its "business logic", and check that both
 the old and the new systems work.
 
-  [x] Copied Day 03 to day04
+  [x] Copied Day 03 to day04_website_interface
   [x] Wrote a Flask web application
   [x] Reused the same business logic
   [x] Tested both systems
@@ -111,7 +111,7 @@ GOOD TO KNOW
 MORE
 ----
   Full technical details:  stack_analysis_studio/README.md
-  Original Day 03 app:     ../day03/
+  Original Day 03 app:     ../day03_initial_design/
 
   Built with Claude (Opus 5.5) in VS Code. I made the design
   decisions, and Claude wrote and tested the code.

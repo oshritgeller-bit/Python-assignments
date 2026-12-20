@@ -11,7 +11,7 @@ About 7–8 minutes. Each part follows one point from Gabor's instructions.
 - [ ] Quit Mail, WhatsApp, Slack and any browser tabs that are private.
 - [ ] Close VS Code tabs you don't need. Keep these open:
   `PROMPT.md`, `web_app.py`, `analysis_service.py`, `static/app.js`, `stack_analysis.py`
-- [ ] In a terminal, start the server: `cd day04/stack_analysis_studio && python web_app.py`
+- [ ] In a terminal, start the server: `cd day04_website_interface/stack_analysis_studio && python web_app.py`
 - [ ] Open http://127.0.0.1:5000 in the browser and load the **synthetic** sample once
   (it works offline, so no surprises).
 - [ ] Open the GitHub repo page in a second tab.
@@ -49,7 +49,7 @@ About 7–8 minutes. Each part follows one point from Gabor's instructions.
 > "I worked in VS Code with Claude (Opus 5.5) as an AI assistant. I did not just say
 > 'write me a web app'. I wrote a detailed instruction file first."
 
-**Show:** `day04/STACK_ANALYSIS_STUDIO_PROMPT.md`
+**Show:** `day04_website_interface/STACK_ANALYSIS_STUDIO_PROMPT.md`
 > "This is the prompt from Day 03. It has the request, the file layout, the analyses,
 > known pitfalls, and steps where Claude must stop and wait for my approval.
 > For Day 04 I continued in the same way: Claude proposed a plan for the web version,
@@ -60,9 +60,9 @@ About 7–8 minutes. Each part follows one point from Gabor's instructions.
 only if it has nothing private), to show the back-and-forth.
 
 **Say about git / GitHub:**
-> "I copied the Day 03 folder into `day04`, then committed the work and pushed it to GitHub."
+> "I copied the Day 03 folder into `day04_website_interface`, then committed the work and pushed it to GitHub."
 
-**Show:** terminal: `git log --oneline -5`, then the GitHub repo page → `day04` folder → the README.
+**Show:** terminal: `git log --oneline -5`, then the GitHub repo page → `day04_website_interface` folder → the README.
 
 > "What I learned: the AI writes code fast, but I have to decide *what* to build,
 > check that it really works, and understand it well enough to explain it."
@@ -74,7 +74,7 @@ only if it has nothing private), to show the back-and-forth.
 **Say:**
 > "There are three layers: the business logic, the server, and the user interface in the browser."
 
-Draw / show this (it's also in `day04/README.md`):
+Draw / show this (it's also in `day04_website_interface/README.md`):
 
 ```
   BROWSER (UI)                          SERVER (Flask, Python)

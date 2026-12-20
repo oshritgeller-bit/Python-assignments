@@ -19,7 +19,7 @@ In the Terminal:
 
 ```bash
 mkdir -p ~/Desktop/tutorial
-cp ~/Documents/"python assignments"/Python-assignments/day05/stack_analysis_studio/tests/data/biofilm_crop.ome.tif ~/Desktop/tutorial/
+cp ~/Documents/"python assignments"/Python-assignments/day05_tests/stack_analysis_studio/tests/data/biofilm_crop.ome.tif ~/Desktop/tutorial/
 ```
 
 Now the file dialog in the video only shows one clean folder, **tutorial**, with one file in it.
@@ -49,7 +49,7 @@ Start the app (scene 1), then:
 - [ ] Open the Terminal and make the text large: press **⌘ +** three or four times.
 - [ ] Go to the folder and activate the environment, **before** recording:
   ```bash
-  cd ~/Documents/"python assignments"/Python-assignments/day05
+  cd ~/Documents/"python assignments"/Python-assignments/day05_tests
   source .venv/bin/activate
   cd stack_analysis_studio
   clear
@@ -251,7 +251,7 @@ The ⏱ times are for the finished video. The **SAY** text is about 130 words pe
 🎙 **SAY:**
 > "That's it: open a stack, check the calibration, analyse, and explore the results with napari. The full step-by-step guide, with every setting explained, is in the user guide on GitHub. Thanks for watching!"
 
-**End card** (in iMovie): `User guide: github.com/oshritgeller-bit/Python-assignments → day06/USER_GUIDE.md`
+**End card** (in iMovie): `User guide: github.com/oshritgeller-bit/Python-assignments → day06_solving_open_issues/USER_GUIDE.md`
 
 ---
 
@@ -276,8 +276,8 @@ The ⏱ times are for the finished video. The **SAY** text is about 130 words pe
 
 ## Part E – Publish
 
-- **YouTube (recommended):** upload as **Unlisted** (only people with the link can watch). Add the link to `day06/README.md`.
-- **GitHub directly:** if the exported file is under **10 MB**, edit `day06/README.md` on github.com and drag the `.mp4` into the editor. GitHub uploads it and shows a video player. (A 4-minute 1080p video is usually larger; then use YouTube, or export at 720p.)
+- **YouTube (recommended):** upload as **Unlisted** (only people with the link can watch). Add the link to `day06_solving_open_issues/README.md`.
+- **GitHub directly:** if the exported file is under **10 MB**, edit `day06_solving_open_issues/README.md` on github.com and drag the `.mp4` into the editor. GitHub uploads it and shows a video player. (A 4-minute 1080p video is usually larger; then use YouTube, or export at 720p.)
 
 ---
 

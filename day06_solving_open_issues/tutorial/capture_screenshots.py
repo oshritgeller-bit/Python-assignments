@@ -1,14 +1,14 @@
 """Take the screenshots for USER_GUIDE.md by driving the real desktop app.
 
-It opens Stack Analysis Studio (day05/stack_analysis_studio), opens the biofilm
+It opens Stack Analysis Studio (day05_tests/stack_analysis_studio), opens the biofilm
 crop that ships with the repository, runs the analysis with the default settings
-and saves one PNG per tutorial step into day06/tutorial/img/.
+and saves one PNG per tutorial step into day06_solving_open_issues/tutorial/img/.
 
 Run it again whenever the app changes, so the guide always matches the app:
 
-    cd day05
+    cd day05_tests
     source .venv/bin/activate
-    python ../day06/tutorial/capture_screenshots.py
+    python ../day06_solving_open_issues/tutorial/capture_screenshots.py
 
 Your own app preferences are not touched (a temporary settings file is used).
 """
@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-APP_DIR = HERE.parents[1] / "day05" / "stack_analysis_studio"
+APP_DIR = HERE.parents[1] / "day05_tests" / "stack_analysis_studio"
 CROP = APP_DIR / "tests" / "data" / "biofilm_crop.ome.tif"
 OUT = HERE / "img"
 

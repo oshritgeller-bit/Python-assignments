@@ -11,6 +11,6 @@ venv/
 .pytest_cache/
 
 # Generated test output (the final report is committed explicitly)
-day05/stack_analysis_studio/tests/_output/
+day05_tests/stack_analysis_studio/tests/_output/
 
 .DS_Store
