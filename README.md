@@ -9,6 +9,6 @@ My solutions to the assignments of the [WIS Python course](https://github.com/Co
 | [Day 03 – Initial design](day03_initial_design/) | Stack Analysis Studio, an app for analysing 3D image stacks |
 | [Day 04 – Website interface](day04_website_interface/) | Stack Analysis Studio as a web application (Flask) |
 | [Day 05 – Tests](day05_tests/) | Elaborate tests (reliability, accuracy, Big O) on my real biofilm, desktop + web |
-| [Day 06 – Solving open issues](day06_solving_open_issues/) | A step-by-step user guide, a video script and class presentation notes for first-time users |
+| [Day 06 – Solving open issues](day06_solving_open_issues/) | A step-by-step user guide and a video script for first-time users, plus a font-size fix |
 
 My website: https://oshritgeller-bit.github.io/

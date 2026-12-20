@@ -14,3 +14,6 @@ venv/
 day05_tests/stack_analysis_studio/tests/_output/
 
 .DS_Store
+
+# Personal rehearsal notes for the class presentation (kept only on my computer)
+day06_solving_open_issues/PRESENTATION.md
