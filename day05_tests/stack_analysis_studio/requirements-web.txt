@@ -4,6 +4,5 @@ pillow>=10.0
 numpy>=1.25
 scipy>=1.14
 scikit-image>=0.21
-pooch>=1.7
 nd2>=0.10
 tifffile>=2024.1

@@ -94,78 +94,6 @@ class StackData:
 # Sample data
 # --------------------------------------------------------------------------
 
-CELLS3D_URL = "https://gitlab.com/scikit-image/data/-/raw/2cdc5ce89b334d28f06a58c9f0ca21aa6992a5ba/cells3d.tif"
-CELLS3D_SHA256 = "afc7c7d80d38bfde09788b4064ac1e64ec14e88454ab785ebdc8dbba5ca3b222"
-
-
-def _download_cells3d() -> np.ndarray:
-    """Fallback for Pythons without lzma: fetch cells3d.tif once into a user cache."""
-    import hashlib
-    import os
-    import urllib.request
-    from pathlib import Path
-
-    import tifffile
-
-    try:  # prefer scikit-image's own registry, so a newer release keeps working
-        from skimage.data._registry import registry, registry_urls
-
-        url = registry_urls["data/cells3d.tif"]
-        expected = registry["data/cells3d.tif"]
-    except Exception:
-        url, expected = CELLS3D_URL, CELLS3D_SHA256
-    cache = Path(os.environ.get("STACK_STUDIO_CACHE", Path.home() / ".cache" / "stack_analysis_studio"))
-    target = cache / "cells3d.tif"
-
-    def digest(path: Path) -> str:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-
-    if not target.exists() or digest(target) != expected:
-        cache.mkdir(parents=True, exist_ok=True)
-        partial = target.with_suffix(".part")
-        with urllib.request.urlopen(url, timeout=60) as response, open(partial, "wb") as out:
-            out.write(response.read())
-        if digest(partial) != expected:
-            partial.unlink(missing_ok=True)
-            raise RuntimeError("The downloaded cells3d file is damaged (checksum mismatch).")
-        partial.replace(target)
-    return tifffile.imread(target)
-
-
-def load_cells3d() -> StackData:
-    """scikit-image ``cells3d``: 60×2×256×256, membranes + nuclei (download on first use)."""
-    try:
-        import lzma  # noqa: F401  (pooch needs it; scikit-image then misreports "pooch missing")
-        has_lzma = True
-    except ImportError:
-        has_lzma = False
-    try:
-        if has_lzma:
-            from skimage import data
-
-            volume = data.cells3d()
-        else:
-            # Python built without lzma (xz): pooch cannot be imported, so download
-            # the same file directly and check it against scikit-image's checksum.
-            volume = _download_cells3d()
-    except Exception as exc:  # pooch / urllib raise several network/IO error types
-        raise RuntimeError(
-            "Could not download the cells3d sample (internet is needed on first "
-            "use). Load the synthetic sample instead, which works offline. "
-            f"Details: {exc}"
-        ) from exc
-    return StackData(
-        name="cells3d (fluorescence cells)",
-        channels={
-            "nuclei": np.ascontiguousarray(volume[:, 1]),
-            "membranes": np.ascontiguousarray(volume[:, 0]),
-        },
-        calibration=Calibration(0.29, 0.26, 0.26, "µm"),
-        source="scikit-image data.cells3d (Allen Institute for Cell Science)",
-        default_channel="nuclei",
-    )
-
-
 def synthetic_stack(seed: int = 7) -> StackData:
     """Offline sample: blurry blobs that dim with depth, plus noise."""
     rng = np.random.default_rng(seed)
@@ -199,7 +127,6 @@ def synthetic_stack(seed: int = 7) -> StackData:
 
 
 SAMPLES = {
-    "cells3d": load_cells3d,
     "synthetic": synthetic_stack,
 }
 

@@ -619,7 +619,7 @@ function renderOverview(data) {
     grid.append(card);
   });
   panel.append(grid);
-  const stack = block("Stack", "", "cells3d");
+  const stack = block("Stack");
   stack.append(createTable(
     ["Property", "Value"],
     [
@@ -1117,17 +1117,7 @@ function displayAnalysis(data) {
 }
 
 function updateAnalysisTitle(data) {
-  const reference = data.sample === "cells3d" ? "cells3d" : "";
-  byId("resultName").replaceChildren(
-    appSettings.enableReferenceLinks && reference
-      ? (() => {
-          const link = node("a", "reference-link", data.name);
-          link.href = "#";
-          link.dataset.reference = reference;
-          return link;
-        })()
-      : node("span", "", data.name),
-  );
+  byId("resultName").replaceChildren(node("span", "", data.name));
 }
 
 function clearAnalysis() {
@@ -1204,9 +1194,7 @@ async function loadSample() {
   const button = byId("loadSampleButton");
   const key = byId("sampleSelect").value;
   setBusy(button, true, "Loading…");
-  byId("sampleStatus").textContent = key === "cells3d"
-    ? "Loading cells3d (downloads about 30 MB the first time)…"
-    : "Generating the synthetic stack…";
+  byId("sampleStatus").textContent = "Generating the synthetic stack…";
   try {
     const result = await invoke("loadSample", key);
     if (!result.ok) {

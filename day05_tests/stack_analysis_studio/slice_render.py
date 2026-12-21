@@ -15,8 +15,6 @@ from stack_analysis import StackData
 
 
 CHANNEL_COLORS = {
-    "nuclei": (0.0, 1.0, 1.0),     # cyan
-    "membranes": (1.0, 0.0, 1.0),  # magenta
     "blobs": (1.0, 1.0, 1.0),      # gray
 }
 # Unlisted channels: fluorescence by dye name, anything else gray.

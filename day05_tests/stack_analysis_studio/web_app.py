@@ -4,7 +4,7 @@ The browser only shows forms, charts and tables. Everything else runs here:
 loading the stack, the analysis (NumPy / SciPy / scikit-image) and rendering
 slices as PNG images. Long operations (loading a sample, analysing) run in a
 background thread as a *job*; the browser polls ``/api/jobs/<id>`` until the
-job is done, so no request has to stay open for the 10+ seconds cells3d takes.
+job is done, so no request has to stay open for the seconds a big stack takes.
 
 Run:  python web_app.py            → http://127.0.0.1:5000
       python web_app.py --host 0.0.0.0   (reachable from the same network)
@@ -217,7 +217,7 @@ def create_app() -> Flask:
             return error("Choose one of the listed samples.")
 
         def work(job: Job) -> dict:
-            job.message = "Downloading cells3d…" if key == "cells3d" else "Generating the synthetic stack…"
+            job.message = "Generating the synthetic stack…"
             try:
                 stack = loader()
             except (RuntimeError, OSError, ValueError) as exc:

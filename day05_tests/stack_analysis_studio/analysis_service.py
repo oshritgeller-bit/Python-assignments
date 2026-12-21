@@ -30,7 +30,6 @@ from stack_analysis import (
 
 
 SAMPLE_LABELS = {
-    "cells3d": "cells3d · fluorescence cells (download on first use)",
     "synthetic": "Synthetic blobs · offline",
 }
 DEFAULT_SETTINGS = {
@@ -45,7 +44,6 @@ DEFAULT_SETTINGS = {
 }
 REFERENCES = {
     "napari": "https://napari.org/stable/",
-    "cells3d": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.cells3d",
     "laplace": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.laplace.html",
     "otsu": "https://scikit-image.org/docs/stable/api/skimage.filters.html#skimage.filters.threshold_otsu",
     "li": "https://scikit-image.org/docs/stable/api/skimage.filters.html#skimage.filters.threshold_li",

@@ -43,7 +43,7 @@ def test_page_and_initial_state():
     assert page.status_code == 200 and b"/static/app.js" in page.data
     state = client.get("/api/state").get_json()
     assert state["ok"] and state["stack"] is None and state["analysis"] is None and state["job"] is None
-    assert {sample["key"] for sample in state["config"]["samples"]} == {"cells3d", "synthetic"}
+    assert {sample["key"] for sample in state["config"]["samples"]} == {"synthetic"}
     assert client.get("/static/app.js").status_code == 200
 
 

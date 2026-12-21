@@ -3,7 +3,6 @@ napari>=0.9
 numpy>=1.25
 scipy>=1.14
 scikit-image>=0.21
-pooch>=1.7
 flask>=3.0
 pillow>=10.0
 nd2>=0.10

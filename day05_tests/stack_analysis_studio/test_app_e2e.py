@@ -1,7 +1,6 @@
 """End-to-end test: drives the real window (web UI + embedded napari) via JavaScript.
 
     python test_app_e2e.py                    # synthetic sample only (offline)
-    python test_app_e2e.py --cells3d          # also load + analyse cells3d (needs internet once)
     python test_app_e2e.py --screenshots DIR  # save a PNG of every view for a visual check
 
 Needs OpenGL (on Linux without a display: xvfb-run -a python test_app_e2e.py).
@@ -292,21 +291,6 @@ def run(args) -> int:
     d.js("document.getElementById('themeSelect').dispatchEvent(new Event('change'));")
     window.resize(1500, 920)
 
-    if args.cells3d:
-        print("cells3d (download on first use)")
-        d.set_value("sampleSelect", "cells3d")
-        d.click("loadSampleButton")
-        d.wait("currentStack?.key === 'cells3d' || document.getElementById('appStatus').classList.contains('error')",
-               timeout=300, what="cells3d")
-        if bridge.sample_key != "cells3d":
-            print(f"  ! cells3d could not be loaded: {d.status()}")
-        else:
-            check(list(bridge.stack.channels) == ["nuclei", "membranes"], "cells3d has nuclei + membranes")
-            d.submit("analysisForm")
-            d.wait("currentAnalysis !== null", timeout=300, what="cells3d analysis")
-            check(True, f"cells3d nuclei: {bridge.last_analysis['summary']['count']} objects")
-            d.shot(shots, "14_cells3d")
-
     print("Clear")
     d.click("clearStackButton")
     d.wait("currentStack === null")
@@ -320,6 +304,5 @@ def run(args) -> int:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cells3d", action="store_true")
     parser.add_argument("--screenshots")
     sys.exit(run(parser.parse_args()))

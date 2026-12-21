@@ -859,15 +859,20 @@ html, body {
   text-align: left;
   text-transform: none;
   white-space: normal;
-  cursor: auto;
   visibility: hidden;
   opacity: 0;
-  transition: opacity .12s ease, visibility .12s;
+  /* Only the name (a link) takes the mouse: the rest of the bubble lets it through, so a
+     bubble never blocks the (i) of the setting below it. After the mouse leaves, the
+     bubble stays ~0.3 s, long enough to move from the (i) onto the link. */
+  pointer-events: none;
+  transition: opacity .12s ease .2s, visibility 0s linear .32s;
 }
-/* An invisible margin around the bubble, so the mouse can travel from the (i) into it. */
-.help-bubble::before { position: absolute; inset: -10px; z-index: -1; content: ""; }
-.help:hover .help-bubble, .help:focus-within .help-bubble { visibility: visible; opacity: 1; }
-.help-title { display: block; margin-bottom: 3px; color: var(--accent); font-weight: 650; text-decoration: none; }
+.help:hover .help-bubble, .help:focus-within .help-bubble {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .12s ease, visibility 0s;
+}
+.help-title { display: block; margin-bottom: 3px; color: var(--accent); font-weight: 650; text-decoration: none; pointer-events: auto; }
 .help-title::after { content: " ↗"; font-size: .8em; }
 .help-title:hover { text-decoration: underline; text-underline-offset: 2px; }
 .help-text { display: block; }

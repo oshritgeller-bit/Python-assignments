@@ -107,7 +107,7 @@ The sidebar buttons:
 |:--|:--|
 | ⌂ **Main screen** | Back to loading and settings |
 | ▤ **Analysis data** | The results (available after an analysis) |
-| ⇧ **Import** | Re-open an exported report of a sample (cells3d or synthetic) and run it again |
+| ⇧ **Import** | Re-open an exported report of the synthetic sample and run it again |
 | ⇩ **Export report** | Save the full analysis as a Markdown report |
 | ▦ **Export CSV** | Save the table of objects for Excel |
 | **Appearance** | Dark, Light, or follow the system |
@@ -344,7 +344,7 @@ napari is the image viewer on the right. The essentials:
 
 **How long does it take?** The crop takes about 3 seconds. The full 433 MB ND2 (27 × 2048 × 2048) takes about 1 minute at full resolution. While it runs, the window does not respond. Wait for the result.
 
-**Other ways to practise:** the **sample** menu has *Synthetic blobs · offline* (works without internet) and *cells3d* (fluorescent cells, downloaded once). Choose one and click **Load sample**. **Clear stack** removes the loaded stack.
+**Other ways to practise:** the **sample** menu has *Synthetic blobs · offline*, a generated test stack that works without internet. Choose it and click **Load sample**. **Clear stack** removes the loaded stack.
 
 ---
 
@@ -395,7 +395,7 @@ The table below goes into more detail:
 
 A small message at the bottom confirms where the file was saved.
 
-**Import** (⇧) re-opens a report made from a **sample** (cells3d or synthetic) and runs it again. For your own files, open the file again and use the settings written in the report.
+**Import** (⇧) re-opens a report made from the **synthetic sample** and runs it again. For your own files, open the file again and use the settings written in the report.
 
 ---
 
@@ -450,7 +450,6 @@ The results are **identical**: both versions use the same analysis code (this is
 | A red message under the buttons | Read it: it says what is wrong (for example a value that must be a positive number) |
 | The window does not respond | An analysis is running. Large stacks can take a minute. Use 2×2 or 4×4 binning |
 | A big file fails with a memory error | Use **4×4** binning |
-| **cells3d** does not load | It is downloaded on first use: check your internet connection, or use *Synthetic blobs · offline* |
 | "may be truncated" next to thickness | Biomass touches the top or bottom slice. Image a taller z-range next time |
 | The web version says "Address already in use" | Another program uses that port. Pick another number, e.g. `python web_app.py --port 5002`, and open `127.0.0.1:5002` |
 | Browser: "This site can't be reached" | The server isn't running, or the port numbers differ. Check the Terminal shows `Running on http://127.0.0.1:5001` and the browser address is `127.0.0.1:5001` |

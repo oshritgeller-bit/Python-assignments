@@ -125,14 +125,6 @@ def nd2_path():
     return ND2_PATH
 
 
-@pytest.fixture(scope="session")
-def cells3d_stack():
-    from stack_analysis import load_cells3d
-
-    try:
-        return load_cells3d()
-    except RuntimeError as exc:
-        pytest.skip(f"cells3d unavailable (needs internet once): {exc}")
 
 
 def settings(**overrides):

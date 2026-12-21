@@ -60,6 +60,14 @@ The texts and links are written **once**, in `FEATURE_HELP` in [analysis_service
 
 Setting a bigger font for the projector cut off the sidebar labels and the dropdowns, because only the text grew, not the boxes around it. The font setting now zooms the whole page (desktop: Qt's page zoom; web: CSS zoom), and the web app's file rows wrap instead of squeezing their controls.
 
+## The cells3d sample is removed
+
+cells3d (human cell nuclei, from scikit-image) was a training sample since Day 03. Looking at its segmentation showed a real issue: the nuclei are about **11 µm** across, while the app's default settings (minimum distance 2 µm, minimum volume 5 µm³) are made for **bacteria** (1–2 µm). So the watershed cut most nuclei into pieces along straight lines: **38 objects** instead of about 25, with fragments from 22 µm³. With a minimum distance of 5 µm every inner object was nucleus-sized again.
+
+The tests could not catch this: cells3d has no correct answer to compare with, so its tests only checked that it loads, analyses, and gives the same result on desktop and web. The accuracy tests use bacterial-size synthetic objects. Because the app is built for bacterial biofilms, cells3d is removed completely (sample list, download code, tests, guide). The app now offers the **synthetic blobs** sample and **your own ND2 / OME-TIFF files**; the biofilm metrics (biovolume, thickness, roughness, coverage) come from the thresholded mask and don't depend on the splitting settings.
+
+**Lesson:** the segmentation settings encode the expected object size. Rule of thumb for other data: minimum distance ≈ the object radius, minimum volume ≈ a small fraction of one object's volume.
+
 ## Files
 
 ```

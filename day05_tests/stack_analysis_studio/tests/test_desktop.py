@@ -119,7 +119,7 @@ def test_desktop_open_real_biofilm(record, desktop):
     )
 
 
-@pytest.mark.parametrize("key", ("synthetic", "cells3d"))
+@pytest.mark.parametrize("key", ("synthetic",))
 def test_desktop_training_samples(record, desktop, key):
     from analysis_service import run_analysis
 

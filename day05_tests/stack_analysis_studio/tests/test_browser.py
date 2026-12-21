@@ -98,7 +98,7 @@ def test_browser_open_real_biofilm_and_see_biofilm_tab(record, page):
     )
 
 
-@pytest.mark.parametrize("key", ("synthetic", "cells3d"))
+@pytest.mark.parametrize("key", ("synthetic",))
 def test_browser_training_samples(record, page, key):
     page.select_option("#sampleSelect", key)
     page.click("#loadSampleButton")

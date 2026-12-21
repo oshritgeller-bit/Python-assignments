@@ -3,7 +3,7 @@
 Covers the new file upload (ND2 / OME-TIFF), its error handling, clean-up of
 temporary files, and that the web gives *exactly* the same analysis as calling
 the shared analysis code directly — for the real biofilm and the training data
-(synthetic blobs, cells3d).
+(synthetic blobs).
 """
 
 from __future__ import annotations
@@ -135,7 +135,7 @@ def test_upload_errors(record):
     )
 
 
-@pytest.mark.parametrize("key", ("synthetic", "cells3d"))
+@pytest.mark.parametrize("key", ("synthetic",))
 def test_training_data_through_the_web(record, key):
     client = create_app().test_client()
     loaded = wait(client, client.post("/api/sample", json={"key": key}))
@@ -143,7 +143,7 @@ def test_training_data_through_the_web(record, key):
         pytest.skip(loaded["error"])
     result = wait(client, client.post("/api/analyze", json=settings()))
     assert result["ok"], result
-    stack = synthetic_stack() if key == "synthetic" else __import__("stack_analysis").load_cells3d()
+    stack = synthetic_stack()
     expected, _ = run_analysis(stack, key, stack.calibration, stack.default_channel, result["analysis"]["settings"])
     assert result["analysis"] == expected
     a = result["analysis"]

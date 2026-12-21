@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QDockWidget, QMainWindow
 from stack_analysis import UNIT_NAMES, Calibration, StackData, nice_length
 
 
-CHANNEL_COLORMAPS = {"nuclei": "cyan", "membranes": "magenta", "blobs": "gray"}
+CHANNEL_COLORMAPS = {"blobs": "gray"}
 # Other channels by dye name (e.g. "A488" from an ND2 file), otherwise gray.
 DYE_COLORMAPS = {"488": "green", "gfp": "green", "561": "magenta", "594": "red",
                  "dapi": "blue", "405": "blue", "640": "magenta", "647": "magenta"}
