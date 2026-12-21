@@ -1,14 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Stack Analysis Studio: a z-stack of slices with segmented bacterial
+       objects on top, on a rounded tile in the style of scientific desktop
+       apps such as napari. Original artwork. -->
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#72b4ff"/>
-      <stop offset="1" stop-color="#3975d0"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3a67"/>
+      <stop offset="1" stop-color="#0f1a33"/>
+    </linearGradient>
+    <linearGradient id="slice" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5ee7df"/>
+      <stop offset="1" stop-color="#7f8cff"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".95">
-    <path d="M16 38 32 46 48 38 32 30Z"/>
-    <path d="M16 30 32 38 48 30 32 22Z" opacity=".75"/>
-    <path d="M16 22 32 30 48 22 32 14Z" opacity=".5"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#tile)"/>
+  <g stroke-linejoin="round">
+    <path d="M24 84 64 104 104 84 64 64Z" fill="url(#slice)" opacity=".35"/>
+    <path d="M24 70 64 90 104 70 64 50Z" fill="url(#slice)" opacity=".55"/>
+    <path d="M24 56 64 76 104 56 64 36Z" fill="url(#slice)" stroke="#e8fbff" stroke-width="3"/>
+  </g>
+  <!-- segmented objects on the top slice -->
+  <g fill="#ffcf5c" stroke="#0f1a33" stroke-width="2">
+    <ellipse cx="52" cy="54" rx="10" ry="5" transform="rotate(-20 52 54)"/>
+    <ellipse cx="74" cy="50" rx="8" ry="4.5" transform="rotate(25 74 50)"/>
+    <ellipse cx="66" cy="64" rx="9" ry="4.5" transform="rotate(-8 66 64)"/>
   </g>
 </svg>

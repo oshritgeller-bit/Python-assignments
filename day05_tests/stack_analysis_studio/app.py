@@ -626,7 +626,12 @@ def main() -> int:
     from napari.qt import get_qapp
 
     # get_qapp registers napari's icon resources (missing icons otherwise).
-    app = get_qapp(app_name="Stack Analysis Studio", org_name="StackAnalysisStudio")
+    # Passing our icon makes the Dock/taskbar show it instead of napari's logo.
+    app = get_qapp(
+        app_name="Stack Analysis Studio",
+        org_name="StackAnalysisStudio",
+        icon=str(APP_ROOT / "app_icon.svg"),
+    )
     window = StackAnalyzerWindow()
     window.showInitial()
     return app.exec()
